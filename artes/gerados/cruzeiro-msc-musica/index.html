@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Cruzeiro MSC Musica | Santos – Búzios | Novembro de 2027</title>
+  <style>
+    @page {
+      size: 1080px 1350px;
+      margin: 0;
+    }
+
+    :root {
+      color-scheme: light;
+      --blue: #025B78;
+      --yellow: #FFC800;
+      --white: #FFFFFF;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 1080px;
+      height: 1350px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    body {
+      color: var(--blue);
+    }
+
+    .artboard {
+      display: grid;
+      grid-template-rows: 115px 660px 405px 170px;
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 64px;
+      background: var(--white);
+    }
+
+    .brand-logo {
+      display: block;
+      width: 92px;
+      height: 81px;
+      object-fit: contain;
+    }
+
+    .brand-label {
+      margin: 0;
+      color: var(--blue);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      background: var(--blue);
+    }
+
+    .hero img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+    }
+
+    .photo-credit {
+      position: absolute;
+      right: 28px;
+      bottom: 24px;
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .offer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      align-items: center;
+      gap: 40px;
+      padding: 30px 64px;
+      background: var(--white);
+    }
+
+    .trip-copy {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--blue);
+      font-size: 76px;
+      font-weight: 700;
+      letter-spacing: -2.5px;
+      line-height: 0.98;
+    }
+
+    .route {
+      margin: 15px 0 24px;
+      color: var(--blue);
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .route-arrow {
+      padding: 0 7px;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .trip-facts {
+      display: flex;
+      align-items: baseline;
+      gap: 30px;
+      margin: 0 0 17px;
+    }
+
+    .dates,
+    .duration {
+      margin: 0;
+      color: var(--blue);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .duration {
+      padding-left: 20px;
+      border-left: 3px solid var(--yellow);
+      font-weight: 400;
+    }
+
+    .cabin {
+      margin: 0;
+      color: var(--blue);
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .cabin span {
+      padding: 0 5px;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .price {
+      display: flex;
+      min-height: 236px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      text-align: center;
+    }
+
+    .installments {
+      margin: 0 0 9px;
+      color: var(--white);
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .amount {
+      margin: 0;
+      color: var(--yellow);
+      font-size: 47px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      align-content: center;
+      column-gap: 24px;
+      row-gap: 10px;
+      padding: 24px 64px;
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .reservation {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--white);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .instagram,
+    .notice {
+      margin: 0;
+      color: var(--white);
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .notice {
+      text-align: right;
+    }
+
+    @media print {
+      html,
+      body {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="artboard" aria-label="Folder de cruzeiro da Vavatur">
+    <header class="brand-header">
+      <img class="brand-logo" src="assets/Logo.png" alt="Vavatur Turismo">
+      <p class="brand-label">Cruzeiro pelo Brasil</p>
+    </header>
+
+    <figure class="hero">
+      <img
+        src="../../assets/msc-musica-dubrovnik-2008.jpg"
+        alt="MSC Musica atracado no porto."
+      >
+      <figcaption class="photo-credit">Foto: Bahnfrend · Wikimedia Commons · CC BY-SA 3.0</figcaption>
+    </figure>
+
+    <section class="offer" aria-labelledby="ship-name">
+      <div class="trip-copy">
+        <h1 id="ship-name">MSC Musica</h1>
+        <p class="route">Santos <span class="route-arrow">→</span> Búzios <span class="route-arrow">→</span> Santos</p>
+        <div class="trip-facts">
+          <p class="dates">24 a 27 nov 2027</p>
+          <p class="duration">3 noites</p>
+        </div>
+        <p class="cabin">Cabine interna Deluxe <span>·</span> Experiência Fantastica</p>
+      </div>
+
+      <div class="price" aria-label="Preço parcelado: 10 vezes de R$ 482,20">
+        <p class="installments">10x de</p>
+        <p class="amount">R$ 482,20</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="reservation">Faça sua reserva 31 99259-5671</p>
+      <p class="instagram">@vavaturturismo</p>
+      <p class="notice">Cotação sujeita à disponibilidade e alteração de preço</p>
+    </footer>
+  </main>
+</body>
+</html>
