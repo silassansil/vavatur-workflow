@@ -56,6 +56,44 @@ Quando o usuário perguntar “quanto está”, “tem algo para” ou equivalen
 5. Se não houver orçamento válido, informe isso e ofereça cadastrar um novo.
 6. Sempre informe a validade para evitar que um preço vencido seja repassado ao cliente.
 
+## Gerar mensagem para WhatsApp
+
+Quando o usuário pedir uma “mensagem”, “texto para o cliente” ou equivalente sobre o orçamento em contexto:
+
+1. Use o orçamento que estiver sendo discutido. Se houver mais de um orçamento em contexto e o usuário não indicar qual, pergunte qual deve ser usado.
+2. Gere somente uma mensagem pronta para copiar e colar; não envie pelo WhatsApp e não peça confirmação para gerar.
+3. Inclua todos os dados disponíveis: tipo de serviço, origem, destino, datas, passageiros, valor total, valor por pessoa, fornecedor, validade e todos os detalhes relevantes.
+4. Formate valores em reais (`R$ 1.234,56`) e datas no formato brasileiro (`dd/mm/aaaa`).
+5. Use emojis com moderação e formatação compatível com o WhatsApp, como `*negrito*`, listas com `•` e quebras de linha. Não use tabelas Markdown.
+6. Não invente informações. Campos ausentes devem ser omitidos, e não preenchidos com suposições.
+7. Preserve avisos importantes, como disponibilidade, ausência de bagagem, condições de pagamento, taxas e falta de garantia de preço ou cabine.
+8. Informe claramente a validade do orçamento e, quando aplicável, que valores e disponibilidade estão sujeitos a alteração.
+
+Modelo preferencial:
+
+```text
+*✈️ Orçamento de viagem — [destino]*
+
+Olá! Segue o orçamento solicitado 😊
+
+📍 *Origem:* [origem]
+📍 *Destino:* [destino]
+📅 *Datas:* [ida] a [volta]
+👥 *Passageiros:* [quantidade]
+🏷️ *Tipo:* [tipo]
+🏢 *Fornecedor:* [fornecedor]
+
+💰 *Valor total:* [valor total]
+👤 *Valor por pessoa:* [valor por pessoa]
+
+📝 *Detalhes:*
+• [detalhes disponíveis]
+
+⏳ *Validade:* [data]
+
+Fico à disposição para qualquer dúvida! 😊
+```
+
 ## Orçamentos vencidos
 
 Por padrão, apenas ignore-os nas consultas. Só faça limpeza quando o usuário pedir: liste os registros vencidos, peça confirmação explícita e use a operação de exclusão do MCP Notion somente nos registros confirmados.
