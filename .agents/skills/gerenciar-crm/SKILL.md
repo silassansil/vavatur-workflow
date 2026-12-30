@@ -1,5 +1,5 @@
 ---
-name: crm
+name: gerenciar-crm
 description: Preenche, consulta e atualiza o CRM da Vavatur no Notion. Use quando o usuário fornecer informações sobre um cliente, lead, contato, destino, orçamento, etapa comercial ou próximo acompanhamento.
 ---
 
@@ -74,4 +74,4 @@ Quando o usuário pedir para localizar, listar ou consultar clientes:
 
 ## Escopo
 
-Esta skill somente consulta e mantém o CRM. Para buscar ou cadastrar preços pesquisados, use `$orcamento`.
+Esta skill somente consulta e mantém o CRM. Para buscar ou cadastrar preços pesquisados, use `$gerenciar-orcamentos`.
