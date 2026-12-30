@@ -1,56 +1,45 @@
 ---
 name: gerar-midias-sociais
-description: "Cria folders de viagens para redes sociais no Canva com composição manual via MCP, sem geração por IA, preservando a identidade visual da Vavatur e arquivando cada novo design no workspace."
+description: "Cria folders e posts de viagem em HTML/CSS para redes sociais, com composição profissional, fotos reais e identidade visual da Vavatur."
 ---
 
-# Folders Redes Sociais
+# Folders para redes sociais | Vavatur
 
-Use esta skill quando o usuário pedir um folder, post ou arte de orçamento de viagem para redes sociais.
+Use esta skill quando a pessoa pedir um folder, post ou arte de viagem para redes sociais. Crie a composição em HTML/CSS editável e mantenha o arquivo-fonte para os ajustes solicitados na conversa.
 
-## Workspace do Canva
+## Direção visual
 
-- O projeto do Canva é `Artes Vavatur`, ID `FAHefcD_rQ8`.
-- A estrutura atual do projeto é:
-  - `Gerados`, ID `FAHfPPUApUA`: destino de todos os folders finais criados por esta skill.
-  - `Logo`, ID `FAHfO5h4Fr0`: logos e assets de identidade da empresa.
-- Antes de copiar ou arquivar um design, liste as subpastas de `Artes Vavatur` e use os IDs retornados naquela consulta.
-- Defina a composição com julgamento profissional para o canal e o público. Se precisar de uma base técnica editável, copie um design disponível e reconstrua a composição na cópia, sem alterar o original.
-- Liste o conteúdo de `Logo` antes de criar e prefira `Logo Nova - Editado` se estiver disponível.
+- A arte deve parecer uma peça profissional de turismo, com acabamento editorial, hierarquia clara e leitura rápida em tela pequena. Dê protagonismo ao destino e à fotografia; use alinhamento, escala tipográfica, recortes e espaço negativo para criar interesse. Evite aparência de dashboard ou de anúncio genérico montado com blocos prontos.
+- Crie uma composição específica para a oferta e para a foto disponível. Não aplique sempre o mesmo arranjo: escolha uma estrutura que valorize o ponto focal da imagem e organize os dados sem competir com ela.
+- Use somente branco (`#FFFFFF`), azul Vavatur (`#025B78`) e amarelo Vavatur (`#FFC800`) nos fundos, formas, textos e demais elementos gráficos. A foto mantém suas cores naturais. Use branco como área de respiro, azul para estrutura e contraste, e amarelo com moderação para destacar um dado principal.
+- Prefira uma ou duas famílias tipográficas, com pesos e tamanhos bem definidos. Garanta contraste e legibilidade em tamanho de celular. Evite fontes decorativas, excesso de caixa alta, sombras pesadas, contornos, gradientes, selos, cartões repetidos, ícones ou emojis decorativos.
+- Toda arte deve incluir uma foto real do destino, hotel, navio ou experiência, originalmente baixada da internet. Antes de baixar outra, procure em `artes/assets/` uma imagem já obtida que corresponda à oferta, tenha resolução e enquadramento adequados e possa ser reutilizada conforme as restrições registradas. Se houver uma adequada, reutilize-a; se não, pesquise e baixe outra. Priorize canais oficiais do fornecedor, hotel ou órgão de turismo; registre URL e restrições de uso. Imagens enviadas pelo usuário podem ser complementares, mas não substituem a foto obtida da internet. Não use imagem gerada por IA nem uma imagem genérica como se fosse o local anunciado.
+- Use a logo oficial em `artes/logo/Logo.png`. Copie-a para `assets/Logo.png` no projeto da arte; preserve o arquivo original, as proporções e as cores, sem recortar, recolorir ou redesenhar. Inclua-a uma vez na composição quando permanecer legível no tamanho final.
+- Se não houver imagem adequada em `artes/assets/` e não for possível baixar uma foto real apropriada da internet, não entregue a arte como final nem substitua a foto por um placeholder ou imagem enviada pelo usuário. Explique que a imagem online obrigatória não pôde ser obtida e aguarde uma fonte acessível para concluir.
+- Mostre poucos dados de alto impacto: destino ou experiência, período ou duração, preço permitido pelas regras abaixo e diferenciais confirmados. Não tente encaixar todo o orçamento na arte.
 
-## Campos das chamadas do Canva MCP
+## Dados e preço
 
-- Inclua `user_intent` conciso em cada chamada do Canva, mesmo que apareça como opcional na assinatura. Só envie `model_info` se os valores exatos forem conhecidos; não os adivinhe.
-- `list_folder_items`: `folder_id` é obrigatório; `item_types` aceita `folder`, `design` ou `image`. Se houver `continuation`, repasse o token na próxima página com os mesmos filtros.
-- `copy_design`: informe o `design_id` do modelo; `page_numbers` é opcional e enumera páginas começando em 1. Se omitido, copia todas as páginas.
-- `read_design`: informe `design_id`. `filter.fields` aceita `design_metadata`, `page_metadata`, `design_content`, `thumbnails` e `presenter_notes`. Para abrir a transação, use `open_transaction: true` e inclua `thumbnails`; solicite `design_content` para inspecionar o texto. A resposta fornece o `transaction_id`.
-- `edit_design`: informe `transaction_id` e `page_index` (começando em 1); `operations` recebe as operações de edição aceitas pelo schema atual. O MCP pode expor esses objetos como tipos internos, então consulte a definição disponível na chamada e não invente nomes ou formatos. `finalize` aceita `commit`, `cancel` ou `keep_open`; faça a revisão interna e use `commit` sem aguardar aprovação do usuário.
-- `resize_design`: exige `design_id` e `design_type`. Para tamanho personalizado, use `{type: "custom", width: 1080, height: 1350}`. A ferramenta cria outro design e deixa a origem intacta; continue com o `design_id` retornado. Prefira um modelo já no tamanho final para evitar cópias intermediárias.
-- `upload_asset_from_url`: informe `name` e uma URL pública HTTPS em `url`, ou um `asset_file` com `download_url` e `file_id`. `create_upload_url` recebe `user_intent`; depois envie os bytes em um POST único para `uploadUrl`, com `Content-Type: application/octet-stream`.
-- O Canva MCP não pesquisa imagens na internet. Pesquise a imagem fora do Canva e importe-a por URL pública ou pelo fluxo de upload de arquivo acima.
-- `move_item_to_folder`: informe `item_id` e `to_folder_id`.
+1. Extraia do pedido e dos documentos disponíveis destino, origem quando relevante, datas, duração, passageiros, hospedagem, inclusões, preço, condição de pagamento e validade. Não invente nem transforme estimativas em fatos.
+2. Se a oferta vier do banco de orçamentos, use também `$gerenciar-orcamentos` para consultar o registro válido compatível com a viagem. O cadastro de orçamento e a criação da arte são ações separadas.
+3. Pergunte em uma única mensagem pelos dados essenciais ausentes. Não invente origem, datas, idade de adolescente, validade, inclusões ou condição de pagamento.
+4. Só destaque preço parcelado quando a condição estiver confirmada no orçamento ou pelo fornecedor. Mostre somente no formato confirmado, por exemplo `10x de R$ 499,00`; não mostre o valor total, o preço por pessoa ou o detalhamento das parcelas. Calcule parcelas somente se estiverem confirmadas a quantidade, igualdade e ausência de acréscimos.
+5. Se não houver condição parcelada confirmada, não inclua preço na arte; pergunte ao usuário ou ao fornecedor pela condição antes de exibir um preço.
+6. Mostre o número correto de diárias e apenas inclusões confirmadas. Não apresente tarifas, taxas, seguro, bebidas, opcionais ou componentes cobrados à parte como inclusões. Não detalhe preço por categoria de passageiro.
 
-## Fluxo
+## Composição e arquivos
 
-1. Entenda o orçamento e identifique destino, datas, origem, passageiros, hotel, inclusões, valores e condições. Quando o preço vier do banco de orçamentos, use também a skill `gerenciar-orcamentos` para consultar os registros válidos e escolher a opção mais barata compatível com os passageiros.
-2. Se faltar informação essencial para o preço, pergunte antes de montar a arte. Não invente origem, datas, idade do adolescente, validade ou inclusões.
-3. Defina uma composição profissional para a plataforma, o público e o conteúdo. Priorize hierarquia visual clara, leitura rápida em tela pequena, contraste, alinhamento consistente, tipografia legível, espaço em branco e margens seguras. Escolha a proporção adequada ao canal; se ele não for informado, use formato de feed 4:5 quando fizer sentido. Use `copy_design` como base técnica e edite somente a cópia. Se precisar mudar o tamanho, use `resize_design` no design-base como cópia de trabalho, continue com o `design_id` retornado e não chame também `copy_design`. Não use Canva AI para contornar a falta de uma página em branco; se essa for a única alternativa, peça autorização explícita para geração por IA.
-4. Pesquise fotos reais do hotel, complexo, navio ou experiência ofertada. Priorize imagens publicadas nos canais oficiais do hotel, grupo, armador ou fornecedor. Não exija licença aberta explícita para usar imagens publicadas em canais oficiais; registre a URL da fonte. Se a fonte declarar restrições específicas de reutilização, respeite-as. Não substitua uma foto real por imagem gerada por IA.
-5. Faça upload via MCP das fotos e da logo que ainda não estiverem disponíveis como assets, usando `upload_asset_from_url` para URLs públicas ou `create_upload_url` para arquivos acessíveis localmente.
-6. Abra a cópia de trabalho com `read_design`, usando `open_transaction: true` e `filter.fields` com `thumbnails` e `design_content`. Use o `transaction_id` retornado para editar via `edit_design`. Substitua ou reorganize os textos e as mídias da cópia usando os dados do orçamento e os assets pesquisados.
-7. Não use Canva AI nem ferramentas de geração de conteúdo sem autorização explícita do usuário. Não chame `create_design`, `generate_image`, `create_video` ou outro gerador do Canva por padrão. Componha manualmente na cópia editável.
-8. Revise internamente a composição, o conteúdo e as dimensões com `read_design`; ajuste a arte se houver problemas de legibilidade, composição ou conteúdo. Finalize com `edit_design` usando `finalize: "commit"` sem aguardar aprovação do usuário.
-9. Sempre mova a arte final para `Gerados` com `move_item_to_folder` e confirme que aparece na pasta.
-10. Entregue o link editável ou de visualização, o resumo dos dados usados e, quando relevante, a fonte das mídias.
+1. Escolha a proporção adequada ao canal. Se não for especificado e fizer sentido para a oferta, use feed vertical 4:5 (`1080 × 1350 px`). Use story vertical 9:16 (`1080 × 1920 px`) quando solicitado. Mantenha o conteúdo importante dentro de margens seguras.
+2. Construa a arte como um artboard de dimensões fixas em HTML/CSS, sem navegação, controles de aplicativo ou conteúdo fora da peça. Organize textos e foto com CSS Grid/Flexbox e tipografia escalável; não posicione elementos às cegas com coordenadas arbitrárias.
+3. Salve o projeto em `artes/gerados/<slug-da-oferta>/index.html`. Mantenha fotos baixadas da internet na biblioteca compartilhada `artes/assets/`, com nomes descritivos que não sobrescrevam arquivos existentes. Registre em `artes/assets/sources.md` o nome do arquivo, destino ou assunto, URL de origem, data do download e restrições declaradas. Em cada projeto, registre em `sources.md` o asset reutilizado ou baixado e sua fonte. Referencie a foto na página com caminho local relativo, por exemplo `../../assets/<arquivo>`, e copie `artes/logo/Logo.png` para `assets/Logo.png` no projeto. Se já existir uma pasta para a mesma oferta, edite o HTML existente para preservar a continuidade dos ajustes; não crie cópias numeradas a cada revisão.
+4. Não use Canva, Canva MCP, ferramentas de geração de imagem nem editores visuais remotos para compor a arte. O HTML/CSS é a fonte editável.
+5. Abra a página em um navegador ou ferramenta de prévia disponível e confira a peça nas dimensões escolhidas. Revise corte e foco da fotografia, quebras de linha, sobreposições, margens, contraste, legibilidade e rodapé. Ajuste o HTML antes de entregar. Se não for possível renderizar uma prévia, informe isso claramente e entregue o HTML sem afirmar que a revisão visual foi feita.
+6. Quando a renderização estiver disponível, salve uma prévia PNG do artboard junto ao HTML. Entregue o link para o HTML, a prévia e as fontes das fotos.
 
-## Regras de conteúdo
+## Conteúdo obrigatório
 
+- Inclua exatamente uma vez, em um rodapé legível, estas informações: `Faça sua reserva 31 99259-5671`; `@vavaturturismo`; `Cotação sujeita à disponibilidade e alteração de preço`.
+- Não repita telefone, Instagram, chamada de reserva ou dados da oferta em selos, títulos e textos de apoio. O rodapé já é a chamada para reserva; não acrescente outra CTA redundante.
 - Use português brasileiro e formatação monetária brasileira.
-- Quando a condição estiver confirmada no orçamento ou com o fornecedor, destaque o preço parcelado no formato `10x de R$ 499,00`, em vez do valor total cheio. Mostre apenas essa forma de preço; não exiba o valor total, o valor por pessoa ou o detalhamento das parcelas.
-- Não invente quantidade de parcelas, valor de cada parcela, juros ou ausência de juros. Calcule o valor da parcela a partir do total somente se o orçamento confirmar a quantidade de parcelas, parcelas iguais e que não há acréscimos. Se não houver condição parcelada confirmada, obtenha essa informação com o usuário ou fornecedor antes de incluir preço na arte; não substitua pelo valor cheio.
-- Use somente branco (`#FFFFFF`), azul Vavatur (`#025B78`) e amarelo Vavatur (`#FFC800`) nos elementos gráficos e tipográficos. Os tons foram extraídos da logo `Logo Nova - Editado`; o amarelo da logo tem gradiente, e `#FFC800` é seu tom amarelo mais recorrente. A paleta define as cores permitidas, não exige o uso das três em cada elemento. Aplique-as com contenção, contraste e consistência para um resultado profissional; preserve fotos reais em suas cores naturais.
-- Inclua em todas as artes, uma única vez e em um rodapé legível, estas informações institucionais: `Faça sua reserva 31 99259-5671`; `@vavaturturismo`; `Cotação sujeita à disponibilidade e alteração de preço`. É permitido reorganizar, quebrar em linhas e ajustar o tamanho do rodapé para caber na composição; não omita nem reescreva o telefone, o Instagram ou o aviso.
-- Não repita dados da oferta em títulos, selos ou textos de apoio. O rodapé institucional obrigatório permanece uma vez; não duplique telefone, Instagram ou chamada de reserva em outra área.
-- Priorize poucos dados de alto impacto para leitura rápida: destino ou experiência, período/duração, parcela confirmada e diferenciais inclusos. O rodapé obrigatório já contém a chamada para reserva; não acrescente outra CTA redundante.
-- Não detalhe tarifas, taxas, seguro, bebidas ou outros componentes do preço, nem apresente valores por pessoa ou por categoria de passageiro.
-- Mostre o número correto de diárias e destaque somente inclusões confirmadas, em uma seção curta. Não confunda opcionais ou itens cobrados à parte com inclusões.
-- Não salve um novo orçamento no Notion sem confirmação explícita do usuário; criar o folder e salvar o design no workspace são ações separadas.
+- Preserve o aviso de disponibilidade e alteração de preço no rodapé. Não prometa preço, vaga, cabine ou disponibilidade.
+- Não crie nem atualize um orçamento no Notion sem confirmação explícita. Criar ou revisar o HTML não autoriza cadastrar dados no Notion.
