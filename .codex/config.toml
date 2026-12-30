@@ -1,0 +1,4 @@
+# MCP usado pela skill .agents/skills/orcamentos-rapidos.
+# Autentique-o uma vez com: codex mcp login notion
+[mcp_servers.notion]
+url = "https://mcp.notion.com/mcp"
