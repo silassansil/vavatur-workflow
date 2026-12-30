@@ -1,6 +1,6 @@
 ---
 name: folders-redes-sociais
-description: "Cria folders de viagens para redes sociais no Canva a partir de orçamentos, preservando a identidade visual da Vavatur, usando fotos reais do hotel e arquivando cada novo design no workspace do Canva."
+description: "Cria folders de viagens para redes sociais no Canva por cópia e edição via MCP, sem geração por IA, preservando a identidade visual da Vavatur e arquivando cada novo design no workspace."
 ---
 
 # Folders Redes Sociais
@@ -16,7 +16,7 @@ Use esta skill quando o usuário pedir um folder, post ou arte de orçamento de 
   - `Logo`, ID `FAHfO5h4Fr0`: logos e assets de identidade da empresa.
 - Antes de criar ou arquivar um design, liste as subpastas do projeto `Artes Vavatur` e use os IDs retornados naquele momento caso tenham mudado.
 - Todo design novo criado para este fluxo deve ser movido para `Gerados` com `move_item_to_folder`.
-- Use designs dentro de `Exemplos` como referência visual. O design de referência atual é `DAHYfX7z_kg` (“Caldas Novas”); use-o apenas como referência e não altere o original.
+- Use um design aprovado de `Exemplos` como ponto de partida para `copy_design`. O modelo de referência atual é `DAHYfX7z_kg` (“Caldas Novas”); escolha-o quando for adequado, mas adapte livremente a composição ao orçamento. Edite somente a cópia; nunca altere o original.
 - Liste o conteúdo de `Logo` antes de criar para detectar novas versões. A pasta tinha `MAHfO2vvzQE` (“Logo Nova - Editado”) e `MAHfOyDtwaY` (“Logo Nova”); prefira a versão editada quando ela continuar disponível.
 
 ## Fluxo
@@ -25,10 +25,12 @@ Use esta skill quando o usuário pedir um folder, post ou arte de orçamento de 
 2. Se faltar informação essencial para o preço, pergunte antes de montar a arte. Não invente origem, datas, idade do adolescente, validade ou inclusões.
 3. Pesquise fotos reais do hotel ou complexo ofertado. Priorize o site oficial do hotel/grupo e fontes públicas com licença ou permissão clara. Não use imagem gerada por IA quando o usuário pediu foto real. Se a imagem for de terceiro, registre a fonte e a licença na resposta ou no material quando couber.
 4. Faça upload das fotos escolhidas e da logo para o Canva quando ainda não estiverem disponíveis como assets.
-5. Crie um novo design vertical 1080×1350 para Instagram, referenciando o design `DAHYfX7z_kg`, a logo selecionada e as fotos reais. Baseie a paleta na logo e distribua suas cores por diferentes áreas da composição. Faça a arte ser entendida em poucos segundos: use um destaque principal e priorize destino/experiência, período ou duração, condição de parcelamento confirmada e diferenciais inclusos. Inclua sempre o rodapé institucional obrigatório, adaptando sua disposição à composição sem omitir nem alterar as informações.
-6. Ao terminar a geração, verifique o texto e as dimensões com `read_design`.
-7. Mova o novo design para a pasta `Gerados` com `move_item_to_folder`. Faça isso também para designs criados neste fluxo que ainda estejam fora dela.
-8. Entregue o link editável ou de visualização, o resumo dos dados usados e, quando relevante, a fonte das fotos. Informe que o design de referência permaneceu intacto.
+5. Sempre escolha o modelo aprovado mais adequado em `Exemplos` e crie uma cópia editável com `copy_design`. O modelo serve como base, não como grade rígida: a composição pode ser adaptada ao orçamento e às prioridades de leitura. Nunca comece uma arte do zero com geradores do Canva.
+6. Abra a cópia com `read_design` usando `open_transaction: true` e use o `transaction_id` retornado para editar via `edit_design`. Substitua os textos e as mídias do modelo pelos dados do orçamento e pelos assets reais aprovados. Use `resize_design` pelo MCP se precisar ajustar o formato para 1080×1350. Faça todas as alterações na cópia e preserve o design original.
+7. Não use Canva AI nem ferramentas de geração de conteúdo. Não chame `create_design`, `generate_image`, `create_video` ou outro gerador do Canva. Para imagens e vídeos, pesquise mídias reais com licença ou autorização adequada e importe-as como assets pelo MCP. O fluxo obrigatório é copiar o modelo e editar a cópia via MCP; se essa via falhar, pare e informe o usuário, sem trocar para geração por IA.
+8. Apresente a prévia das alterações e obtenha aprovação explícita antes de salvar. Após a aprovação, finalize a transação com `edit_design` usando `finalize: "commit"`; depois confira texto e dimensões com `read_design`.
+9. Mova o novo design para `Gerados` com `move_item_to_folder` e confirme que aparece na pasta.
+10. Entregue o link editável ou de visualização, o resumo dos dados usados e, quando relevante, a fonte das mídias. Informe que o modelo original permaneceu intacto.
 
 ## Regras de conteúdo
 
