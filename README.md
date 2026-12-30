@@ -1,6 +1,6 @@
 # Vavatur Workflow
 
-Skill do Codex para a operação da Vavatur, integrada ao Notion.
+Skills do Codex para a operação da Vavatur, integradas ao Notion e ao Canva.
 
 ## Configuração
 
@@ -16,3 +16,4 @@ A conta precisa ter acesso de edição à página **VAVATUR 2027 | Reestruturaç
 |---|---|
 | Codex `$orcamento` | Cadastra (a partir de prints, PDFs, textos ou arquivos) e consulta o banco **Orçamentos Rápidos \| Vavatur**: referência de preços para clientes de baixa prioridade. Sempre pede a validade e confirmação antes de salvar; ignora orçamentos vencidos nas consultas. |
 | Codex `$crm` | Preenche, consulta e atualiza o banco **CRM \| Vavatur** no Notion, perguntando pelos campos faltantes e pedindo confirmação antes de gravar. |
+| Codex `$folders-redes-sociais` | Cria folders de viagem no Canva a partir de orçamentos e salva as artes em **Artes Vavatur/Gerados**. Usa somente branco (`#FFFFFF`), azul Vavatur (`#025B78`) e amarelo Vavatur (`#F9D51D`) nos elementos gráficos. Toda arte inclui o rodapé: **Faça sua reserva 31 99259-5671**, **@vavaturturismo** e **Cotação sujeita à disponibilidade e alteração de preço; sem garantia de cabine**. |

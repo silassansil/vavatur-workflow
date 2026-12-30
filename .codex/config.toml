@@ -4,4 +4,5 @@
 url = "https://mcp.notion.com/mcp"
 
 [mcp_servers.canva]
+# Autentique com: codex mcp login canva
 url = "https://mcp.canva.com/mcp"
