@@ -1,5 +1,5 @@
 ---
-name: orcamentos-rapidos
+name: orcamento
 description: Cadastra e consulta no Notion o banco “Orçamentos Rápidos | Vavatur”, com preços pesquisados de rodoviário, aéreo, cruzeiro e outros serviços. Use quando o usuário enviar dados de uma cotação para salvar ou perguntar sobre preços já pesquisados.
 ---
 
